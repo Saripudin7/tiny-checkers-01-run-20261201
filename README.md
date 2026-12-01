@@ -20,5 +20,5 @@ acak tanpa seed, sehingga replay memainkan langkah yang sama.
 
 ## Batas ukuran
 
-- `main.py`: 3.798 byte (maks 4.096)
+- `main.py`: 3.890 byte (maks 4.096)
 - Seluruh repo: di bawah 8.192 byte

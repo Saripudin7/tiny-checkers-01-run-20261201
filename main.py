@@ -3,7 +3,7 @@ U=os.environ.get('MAKEFUN_ENV_URL','http://127.0.0.1:8080')
 def P(p,d):
  q=urllib.request.Request(U+p,data=json.dumps(d).encode(),headers={'Content-Type':'application/json'})
  with urllib.request.urlopen(q) as r:return json.load(r)
-N=[0];T={};C=15000;M=100000;G=[0]
+N=[0];T={};C=12000;M=100000;G=[0]
 S=['%s%d'%(chr(97+2*(i%4)+(i//4&1)),i//4+1) for i in range(32)]
 J=[];W=[]
 for i in range(32):
@@ -25,18 +25,14 @@ def D(b,s,i,p,pa,ca,o):
    b[i]=p;b[l]=0;b[m]=q
  if not f and ca:o.append((pa,ca))
 def V(b,s):
- c=[]
+ c=[];m=[]
  for i,p in enumerate(b):
   if p*s>0:
    o=[];D(b,s,i,p,(i,),(),o);c+=o
- if c:return c
- m=[]
- for i,p in enumerate(b):
-  if p*s>0:
    k=abs(p)==2;w=1 if s>0 else -1
    for d,dr in W[i]:
     if not b[d] and(k or dr==w):m.append(((i,d),()))
- return m
+ return c or m
 def A(b,mo):
  pa,ca=mo;p=b[pa[0]];v=[b[c] for c in ca];b[pa[0]]=0
  for c in ca:b[c]=0
@@ -109,6 +105,12 @@ def H(g):
     p,v=A(b,mo);z=-R(b,-s,d-1,-M,M,1);Z(b,mo,p,v);sc[mo]=z
    best=max(cs,key=lambda m:sc[m])
   except X:break
+ if int(ps[2])>=28:
+  e=E(b,s)
+  if e>30 or e<-30:
+   for m in cs:
+    if m[1]:sc[m]+=25 if e>30 else -25
+   best=max(cs,key=lambda m:sc[m])
  return ''.join(S[i] for i in best[0])
 def main():
  while 1:
